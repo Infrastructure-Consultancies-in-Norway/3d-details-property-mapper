@@ -3,7 +3,13 @@ from pathlib import Path
 import ifcopenshell
 import pytest
 
-from property_mapper.catalog import CatalogProperty, CatalogPropertySet, parse_catalog
+from property_mapper.catalog import (
+    CatalogError,
+    CatalogProperty,
+    CatalogPropertySet,
+    parse_catalog,
+    with_supplement,
+)
 from property_mapper.config import ConfigError, load_config, parse_config
 from property_mapper.ifc_mapper import MappingError, apply_mapping
 from property_mapper.rules import (
@@ -39,7 +45,7 @@ def test_mapping_for_fixture_names() -> None:
     assert property_sets_for_name("Rekkverk", config) == (
         "BIM_Tverrfaglig",
         "KON_Felles",
-        "KON_Stål",
+        "KON_Rekkverk",
     )
     assert property_sets_for_name("Membran", config) == (
         "BIM_Tverrfaglig",
@@ -292,3 +298,30 @@ def test_catalog_accepts_required_property_without_example_value() -> None:
     )
 
     assert parsed["KON_Felles"].properties == (CatalogProperty("Missing", "IfcText"),)
+
+
+def test_supplement_adds_railing_set_from_v11() -> None:
+    parsed = parse_catalog(with_supplement([]), ("KON_Rekkverk",))
+
+    assert {prop.name: prop.datatype for prop in parsed["KON_Rekkverk"].properties} == {
+        "RKV.01 - Rekkverkstype": "IfcText",
+        "RKV.02 - Produktbeskrivelse (dup)": "IfcText",
+        "RKV.10 - Styrkeklasse": "IfcText",
+        "RKV.11 - Arbeidsbreddeklasse": "IfcText",
+        "RKV.12 - Inntregningsklasse": "IfcText",
+        "RKV.13 - Skadeklasse": "IfcText",
+        "RKV.14 - Snøklasse": "IfcText",
+        "RKV.15 - Arbeidsbredde": "IfcLengthMeasure",
+        "RKV.16 - Deformasjonsbredde": "IfcLengthMeasure",
+        "RKV.17 - Rekkverkshøyde": "IfcLengthMeasure",
+    }
+
+
+def test_supplement_keeps_pinned_sets_and_rejects_overlap() -> None:
+    pinned = [{"Name": "KON_Felles", "Properties": []}]
+    assert with_supplement(pinned)[0] is pinned[0]
+
+    with pytest.raises(CatalogError, match="Duplicate property set in catalog: KON_Rekkverk"):
+        parse_catalog(
+            with_supplement([{"Name": "KON_Rekkverk", "Properties": []}]), ("KON_Rekkverk",)
+        )

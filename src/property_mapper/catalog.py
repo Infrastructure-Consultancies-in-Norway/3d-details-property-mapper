@@ -13,6 +13,9 @@ CATALOG_URL = (
 )
 CATALOG_SHA256 = "33f4601aa617c63323a87fc8a508328bd3fa118cb4520fa728df064cdbe8020d"
 
+# Sets from SNACKS V1.1 that the pinned release does not contain yet.
+SUPPLEMENT_PATH = Path(__file__).with_name("catalog_supplement.json")
+
 
 class CatalogError(ValueError):
     """Raised when a SNACKS catalog is incomplete or inconsistent."""
@@ -60,6 +63,13 @@ def load_catalog_data(cache_path: Path, source_path: Path | None = None) -> Any:
         return json.loads(_verified_bytes(content).decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
         raise CatalogError(f"SNACKS catalog is not valid UTF-8 JSON: {error}") from error
+
+
+def with_supplement(data: Any) -> Any:
+    """Append the supplementary sets; parse_catalog rejects a set present in both."""
+    if not isinstance(data, list):
+        raise CatalogError("SNACKS catalog must be a JSON array")
+    return [*data, *json.loads(SUPPLEMENT_PATH.read_text(encoding="utf-8"))]
 
 
 def parse_catalog(data: Any, required_sets: tuple[str, ...]) -> dict[str, CatalogPropertySet]:

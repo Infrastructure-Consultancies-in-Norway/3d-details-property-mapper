@@ -1,0 +1,151 @@
+[
+  {
+    "Name": "KON_Rekkverk",
+    "DisplayName": "KON_Rekkverk",
+    "Properties": [
+      {
+        "PropertyName": "RKV.01 - Rekkverkstype",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "Ytterrekkverk, Innerrekkverk, Midtrekkverk, Overgangsrekkverk",
+        "Description": "Rekkverkets naturlige inndeling",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.02 - Produktbeskrivelse (dup)",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "Nordic W H2 High",
+        "Description": "Produktbeskrivelse av objekt, endres og oppdateres gjennom prosjekteringen. Vil typisk starte med en produktnøytral beskrivelse, og oppdateres til valgt produktnavn når det er klart. Særlig relevant for lager, spennarmering, rekkverk osv.",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.03 - Standard stolpeavstand",
+        "Datatype": "IfcLengthMeasure",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "2000 mm",
+        "Description": "Senteravstand mellom rekkverkstolper",
+        "RequirementColor": "Grå",
+        "Required": false
+      },
+      {
+        "PropertyName": "RKV.10 - Styrkeklasse",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "H2",
+        "Description": "Rekkverkets styrkeklasse",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.11 - Arbeidsbreddeklasse",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "W2 ≤ 0,8 m",
+        "Description": "Rekkverkets arbeidsbredde klasse",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.12 - Inntregningsklasse",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "VI4 ≤ 1,3 m",
+        "Description": "Rekkverkets inntrengningsklasse",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.13 - Skadeklasse",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "B",
+        "Description": "Rekkverkets skadeklasse",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.14 - Snøklasse",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "3",
+        "Description": "Rekkverkets snøklasse",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.15 - Arbeidsbredde",
+        "Datatype": "IfcLengthMeasure",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "800 mm",
+        "Description": "Rekkverkets arbeidsbredde",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.16 - Deformasjonsbredde",
+        "Datatype": "IfcLengthMeasure",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "600 mm",
+        "Description": "Rekkverkets defromasjonsbredde",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.17 - Rekkverkshøyde",
+        "Datatype": "IfcLengthMeasure",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "1200 mm",
+        "Description": "Minste tillatte høyde fra belegning",
+        "RequirementColor": "Svart",
+        "Required": true
+      },
+      {
+        "PropertyName": "RKV.30 - Bevegelseskapasitet",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "200 mm",
+        "Description": "Dilatasjonsskjøtens bevegelseskapasitet",
+        "RequirementColor": "Grå",
+        "Required": false
+      },
+      {
+        "PropertyName": "RKV.31 - Forhåndsinnstillinger",
+        "Datatype": "IfcText",
+        "Level": [
+          "IfcElement"
+        ],
+        "SampleValue": "Forhåndsinstilles slik at rekkverksåpning reduseres med 80 mm fra midtstilling.",
+        "Description": "Dilatasjonsskjøtens forhåndsinnstilling",
+        "RequirementColor": "Grå",
+        "Required": false
+      }
+    ]
+  }
+]
