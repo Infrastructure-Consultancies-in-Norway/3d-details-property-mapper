@@ -39,56 +39,162 @@ base_property_sets:
 default_values:
   BIM_Tverrfaglig:
     'BIM.04 - MMI': '350'
-    'BIM.05 - Elementnavn': Detaljelement
     'BIM.06 - Fag': KON
     'BIM.07 - Revisjon': A
-    'BIM.08 - Revisjonsdato': '2023-01-16'
-
+    'BIM.08 - Revisjonsdato': '2026-12-28'
   KON_Felles:
     'KON.01 - Konstruksjonsnummer': K100
     'KON.03 - Akse': '01'
-    'KON.10 - Konstruksjonsinndeling': Bru
-    'KON.11 - Konstruksjonsdel': Peldetalj
-    'KON.13 - Elementnavn': Detaljelement
-    'KON.20 - Produksjonsenhet': PLD-1002
-    'KON.30 - Plasseringsprioritet': 2 - Viker for 1
-    'KON.31 - Plasseringsmerknad': Ikke angitt
-    'KON.40 - Materialtype': Uspesifisert
-    'KON.41 - Materialspesifikasjon': Uspesifisert
-    'KON.51 - Produksjonsmerknad 1': Ikke angitt
-    'KON.53 - Utførelsesmerknad 1': Ikke angitt
-
-  KON_Betong:
-    'BET.01 - Utførelsesklasse': '2'
-    'BET.02 - Nøyaktighetsklasse': B
-    'BET.04 - Materialspesifikasjon (dup)': B45 SV-Standard
-    'BET.10 - Produksjonsmetode': Plasstøpt
-    'BET.11 - Forskaling': Stående bord
-    'BET.21 - Overdekning hovedarmering': 'UK, NS og FS: 75mm ±15mm, OK: 65mm ±15mm'
-    'BET.30 - Diameter monteringsstenger': 12 mm
-    'BET.31 - Overdekning monteringsstenger': 'UK, NS og FS: 60mm ±5mm, OK: 50mm ±5mm'
-
-  KON_Stål:
-    'STL.01 - Utførelsesklasse': EXC1
-    'STL.02 - Tilvirkningstoleranse': '1'
-    'STL.03 - Monteringstoleranse': '1'
-    'STL.11 - Farge på siste dekkestrøk': RAL7036
-    'STL.31 - Materialspesifikasjon (dup)': S355ML
-    'STL.32 - Materialstandard': NS-EN 10025-4
-    'STL.50 - Korrosjonsbeskyttelse': System 1 iht. SVV hb. N400 pkt. 9.2.1
-
-  KON_Peler:
-    'PEL.01 - Pel-ID': Pel
-    'PEL.02 - Belastningtype': Trykk
-    'PEL.03 - Installert kapasitet [kN]': 0
-    'PEL.05 - Helning [n/1]': 0
-    'PEL.10 - Lengde ansett til teoretisk berg': 0 m
-    'PEL.12 - Minimum innboring i godt berg/innramming i faste masser': 0 m
-    'PEL.20 - Ansett-toleranse': 0 mm
-    'PEL.21 - Retningstoleranse [%]': 0
-    'PEL.22 - Helningstoleranse [%]': 0
+    'KON.30 - Plasseringsprioritet': 'Ikke relevant'
+    'KON.31 - Plasseringsmerknad': 'Ikke relevant'
+    'KON.51 - Produksjonsmerknad 1': 'Ikke relevant'
+    'KON.53 - Utførelsesmerknad 1': 'Ikke relevant'
 
 rules:
+  - id: steel-core-pile
+    name_pattern: '^Stålkjernepel$'
+    property_sets:
+      - KON_Stål
+      - KON_Peler
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Stålkjernepel
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Underbygning
+        'KON.11 - Konstruksjonsdel': Peler
+        'KON.13 - Elementnavn': Stålkjernepel
+        'KON.20 - Produksjonsenhet': 'P.01.01'
+        'KON.40 - Materialtype': Stål
+        'KON.41 - Materialspesifikasjon': 'S355J2+N/M'
+        'KON.51 - Produksjonsmerknad 1': 'Endeflater skal være plane og vinkelrett på pelens lengdeakse. Skjøter skal ha strekk- og momentkapasitet minst 60 % av tverrsnittets kapasitet.'
+        'KON.53 - Utførelsesmerknad 1': 'Avstandsholdere med høyde minst 20 mm og av elektrisk ikke-ledende materiale skal sikre sentrisk montering i fôringsrøret.'
+      KON_Stål:
+        'STL.01 - Utførelsesklasse': EXC3
+        'STL.02 - Tilvirkningstoleranse': '1'
+        'STL.03 - Monteringstoleranse': '1'
+        'STL.11 - Farge på siste dekkestrøk': 'Ikke relevant'
+        'STL.31 - Materialspesifikasjon (dup)': 'S355J2+N/M'
+        'STL.32 - Materialstandard': 'NS-EN 10025-2'
+        'STL.50 - Korrosjonsbeskyttelse': 'Ikke relevant'
+      KON_Peler:
+        'PEL.01 - Pel-ID': 'P.01.01'
+        'PEL.02 - Belastningtype': Trykkpel
+        'PEL.03 - Installert kapasitet [kN]': 5000
+        'PEL.05 - Helning [n/1]': 999
+        'PEL.10 - Lengde ansett til teoretisk berg': 38680
+        'PEL.12 - Minimum innboring i godt berg/innramming i faste masser': 1000
+        'PEL.20 - Ansett-toleranse': 100
+        'PEL.21 - Retningstoleranse [%]': 1
+        'PEL.22 - Helningstoleranse [%]': 1
+
+  - id: casing-pipe
+    name_pattern: '^Foringsrør$'
+    property_sets:
+      - KON_Stål
+      - KON_Peler
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Foringsrør
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Underbygning
+        'KON.11 - Konstruksjonsdel': Peler
+        'KON.13 - Elementnavn': Foringsrør
+        'KON.20 - Produksjonsenhet': 'P.01.01'
+        'KON.40 - Materialtype': Stål
+        'KON.41 - Materialspesifikasjon': S355J2H
+        'KON.53 - Utførelsesmerknad 1': 'Bores minimum 1,0 m inn i godt berg. Sveiser utføres i kontrollklasse WIC2 når røret ikke er bærende.'
+      KON_Stål:
+        'STL.01 - Utførelsesklasse': EXC3
+        'STL.02 - Tilvirkningstoleranse': '1'
+        'STL.03 - Monteringstoleranse': '1'
+        'STL.11 - Farge på siste dekkestrøk': 'Ikke relevant'
+        'STL.31 - Materialspesifikasjon (dup)': S355J2H
+        'STL.32 - Materialstandard': 'NS-EN 10219-1'
+        'STL.50 - Korrosjonsbeskyttelse': 'Ikke relevant'
+      KON_Peler:
+        'PEL.01 - Pel-ID': 'P.01.01'
+        'PEL.02 - Belastningtype': Trykkpel
+        'PEL.03 - Installert kapasitet [kN]': 5000
+        'PEL.05 - Helning [n/1]': 999
+        'PEL.10 - Lengde ansett til teoretisk berg': 38680
+        'PEL.12 - Minimum innboring i godt berg/innramming i faste masser': 1000
+        'PEL.20 - Ansett-toleranse': 100
+        'PEL.21 - Retningstoleranse [%]': 1
+        'PEL.22 - Helningstoleranse [%]': 1
+
+  - id: grout
+    name_pattern: '^Utstøpning$'
+    property_sets:
+      - KON_Betong
+      - KON_Peler
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Peleutstøpning
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Underbygning
+        'KON.11 - Konstruksjonsdel': Peler
+        'KON.13 - Elementnavn': Peleutstøpning
+        'KON.20 - Produksjonsenhet': 'P.01.01'
+        'KON.40 - Materialtype': Mørtel
+        'KON.41 - Materialspesifikasjon': 'Injiseringsmørtel B30'
+        'KON.51 - Produksjonsmerknad 1': 'Omstøpingsmørtel iht. Norsk Betongforenings publikasjon 14. Vann/sement-forhold maksimalt 0,44.'
+        'KON.53 - Utførelsesmerknad 1': 'Fylles til topp fôringsrør. Etterfylles med samme mørtel etter herding ved behov.'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '3'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': 'Injiseringsmørtel B30'
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': 'Ikke relevant'
+        'BET.21 - Overdekning hovedarmering': 'Ikke relevant'
+        'BET.30 - Diameter monteringsstenger': 'Ikke relevant'
+        'BET.31 - Overdekning monteringsstenger': 'Ikke relevant'
+      KON_Peler:
+        'PEL.01 - Pel-ID': 'P.01.01'
+        'PEL.02 - Belastningtype': Trykkpel
+        'PEL.03 - Installert kapasitet [kN]': 5000
+        'PEL.05 - Helning [n/1]': 999
+        'PEL.10 - Lengde ansett til teoretisk berg': 38680
+        'PEL.12 - Minimum innboring i godt berg/innramming i faste masser': 1000
+        'PEL.20 - Ansett-toleranse': 100
+        'PEL.21 - Retningstoleranse [%]': 1
+        'PEL.22 - Helningstoleranse [%]': 1
+
+  - id: pile-head
+    name_pattern: '^Pelehode$'
+    property_sets:
+      - KON_Stål
+      - KON_Peler
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Pelehode
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Underbygning
+        'KON.11 - Konstruksjonsdel': Peler
+        'KON.13 - Elementnavn': Pelehode
+        'KON.20 - Produksjonsenhet': 'P.01.01'
+        'KON.40 - Materialtype': Stål
+        'KON.41 - Materialspesifikasjon': 'S355J2+N/M'
+        'KON.51 - Produksjonsmerknad 1': 'Sveiser utføres i kontrollklasse WIC5 uten krav til radiografi.'
+        'KON.53 - Utførelsesmerknad 1': 'Skal ha fullt anlegg mot kappet og bearbeidet stålkjerne.'
+      KON_Stål:
+        'STL.01 - Utførelsesklasse': EXC3
+        'STL.02 - Tilvirkningstoleranse': '1'
+        'STL.03 - Monteringstoleranse': '1'
+        'STL.11 - Farge på siste dekkestrøk': 'Ikke relevant'
+        'STL.31 - Materialspesifikasjon (dup)': 'S355J2+N/M'
+        'STL.32 - Materialstandard': 'NS-EN 10025-2'
+        'STL.50 - Korrosjonsbeskyttelse': 'Ikke relevant'
+      KON_Peler:
+        'PEL.01 - Pel-ID': 'P.01.01'
+        'PEL.02 - Belastningtype': Trykkpel
+        'PEL.03 - Installert kapasitet [kN]': 5000
+        'PEL.05 - Helning [n/1]': 999
+        'PEL.10 - Lengde ansett til teoretisk berg': 38680
+        'PEL.12 - Minimum innboring i godt berg/innramming i faste masser': 1000
+        'PEL.20 - Ansett-toleranse': 100
+        'PEL.21 - Retningstoleranse [%]': 1
+        'PEL.22 - Helningstoleranse [%]': 1
+
   - id: foundation
     name_pattern: '^Fundament$'
     property_sets:
@@ -100,8 +206,19 @@ rules:
         'KON.10 - Konstruksjonsinndeling': Underbygning
         'KON.11 - Konstruksjonsdel': Fundament
         'KON.13 - Elementnavn': Fundament
+        'KON.20 - Produksjonsenhet': FU01
         'KON.40 - Materialtype': Betong
-        'KON.41 - Materialspesifikasjon': B45 SV-Standard
+        'KON.41 - Materialspesifikasjon': 'B45 SV-standard'
+        'KON.53 - Utførelsesmerknad 1': 'Støpes på betongavretting.'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': 'B45 SV-standard'
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': Valgfri
+        'BET.21 - Overdekning hovedarmering': 'Alle flater: 65mm ±15mm'
+        'BET.30 - Diameter monteringsstenger': '12 mm'
+        'BET.31 - Overdekning monteringsstenger': 'UK, NS og FS: 50mm ±5mm'
 
   - id: concrete-leveling
     name_pattern: '^Betongavretting$'
@@ -111,78 +228,40 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Betongavretting
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Betongavretting
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Fundament
         'KON.13 - Elementnavn': Betongavretting
+        'KON.20 - Produksjonsenhet': FU01
         'KON.40 - Materialtype': Betong
-        'KON.41 - Materialspesifikasjon': B45 SV-Standard
-        'KON.10 - Konstruksjonsinndeling': Underbygning
+        'KON.41 - Materialspesifikasjon': B30
+        'KON.51 - Produksjonsmerknad 1': 'Betongkvalitet minst B30 M60. Tykkelsen skal ingen steder være mindre enn 50 mm.'
+        'KON.53 - Utførelsesmerknad 1': 'Utføres på hele fundamentets berøringsflate og minimum 150 mm utenfor denne.'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': B30
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': 'Ikke relevant'
+        'BET.21 - Overdekning hovedarmering': 'Ikke relevant'
+        'BET.30 - Diameter monteringsstenger': 'Ikke relevant'
+        'BET.31 - Overdekning monteringsstenger': 'Ikke relevant'
 
   - id: leveling-layer
     name_pattern: '^Avrettingslag$'
     property_sets:
-      - KON_Felles
+      - KON_Løsmasser
     values:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Avrettingslag
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Avrettingslag
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Fylling
         'KON.13 - Elementnavn': Avrettingslag
-        'KON.40 - Materialtype': Uspesifisert
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-        'KON.10 - Konstruksjonsinndeling': Underbygning
-
-  - id: pile-head
-    name_pattern: '^Pelehode$'
-    property_sets:
-      - KON_Peler
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Pelehode
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Stålkjernepel
-        'KON.13 - Elementnavn': Pelehode
-        'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-      KON_Peler:
-        'PEL.01 - Pel-ID': Pelehode
-
-  - id: casing-pipe
-    name_pattern: '^Foringsrør$'
-    property_sets:
-      - KON_Stål
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Foringsrør
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Foringsrør
-        'KON.13 - Elementnavn': Foringsrør
-        'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': S355ML
-
-  - id: grout
-    name_pattern: '^Utstøpning$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Utstøpning
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Utstøpning
-        'KON.13 - Elementnavn': Utstøpning
-        'KON.40 - Materialtype': Mørtel
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: steel-core-pile
-    name_pattern: '^Stålkjernepel$'
-    property_sets:
-      - KON_Peler
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Stålkjernepel
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Stålkjernepel
-        'KON.13 - Elementnavn': Stålkjernepel
-        'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-      KON_Peler:
-        'PEL.01 - Pel-ID': Stålkjernepel
+        'KON.20 - Produksjonsenhet': FU01
+        'KON.40 - Materialtype': Løsmasser
+        'KON.41 - Materialspesifikasjon': 'Knust berg 0/32'
+      KON_Løsmasser:
+        'LSM.01 - Materialspesifikasjon (dup)': 'Knust berg 0/32'
+        'LSM.02 - Lagtykkelse': 'Maksimalt 200 mm'
+        'LSM.03 - Komprimering': 'Komprimeres til minimum 95 % Modifisert Proctor.'
+        'LSM.04 - Løsmassemerknad krav': 'Knust berg 0/32 skal være i henhold til vegnormal N200 Vegbygging (2024-12-20), 4.7.1.1.'

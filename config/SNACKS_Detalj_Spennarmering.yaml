@@ -39,167 +39,394 @@ base_property_sets:
 default_values:
   BIM_Tverrfaglig:
     'BIM.04 - MMI': '350'
-    'BIM.05 - Elementnavn': Detaljelement
     'BIM.06 - Fag': KON
     'BIM.07 - Revisjon': A
-    'BIM.08 - Revisjonsdato': '2023-01-16'
-
+    'BIM.08 - Revisjonsdato': '2026-12-28'
   KON_Felles:
     'KON.01 - Konstruksjonsnummer': K100
-    'KON.03 - Akse': '01'
-    'KON.10 - Konstruksjonsinndeling': Bru
-    'KON.11 - Konstruksjonsdel': Spennarmering
-    'KON.13 - Elementnavn': Detaljelement
-    'KON.20 - Produksjonsenhet': PLD-1002
-    'KON.30 - Plasseringsprioritet': 2 - Viker for 1
-    'KON.31 - Plasseringsmerknad': Ikke angitt
-    'KON.40 - Materialtype': Uspesifisert
-    'KON.41 - Materialspesifikasjon': Uspesifisert
-    'KON.51 - Produksjonsmerknad 1': Ikke angitt
-    'KON.53 - Utførelsesmerknad 1': Ikke angitt
-
-  KON_Spennarmering:
-    'SPA.01 - Spennenhet ID': SK-01
-    'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 4560
-    'SPA.03 - Oppspenningskraft før låsing [kN]': 4104
-    'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 3876
-    'SPA.10 - Krav for oppspenning': Iht. NS-EN 13670 og leverandørens ETA
-    'SPA.11 - Oppspenningsrekkefølge': Iht. oppspenningsplan
-    'SPA.20 - Areal per spenntau [mm2]': 150
-    'SPA.21 - Antall spenntau i spennkabel': 19
-    'SPA.22 - Kabelkanal, diameter': Ø100 mm
-    'SPA.24 - Rettstrekk ved forankring': 1000 mm
-    'SPA.30 - Toleranse vertikalt': '±10 mm'
-    'SPA.31 - Toleranse horisontalt': '±20 mm'
-
-  KON_Armering:
-    'ARM.01 - Armeringstekst': Spiralarmering
-    'ARM.07 - Posisjonsnummer': Ikke angitt
-    'ARM.08 - Stangdiameter': 12 mm
-    'ARM.10 - Senteravstand': 0 mm
-    'ARM.13 - Plassering': Ikke angitt
-    'ARM.17 - Omfar': 0 mm
-    'ARM.19 - Antall i gruppe': 1
-    'ARM.30 - Formkode': Ikke angitt
-    'ARM.31 - BVBS': Ikke angitt
-    'ARM.32 - Endekode 1': Ikke angitt
-    'ARM.33 - Endetype 1': Ikke angitt
-    'ARM.34 - Endekode 2': Ikke angitt
-    'ARM.35 - Endetype 2': Ikke angitt
-    'ARM.36 - Materialspesifikasjon (dup)': B500NC
-    'ARM.39 - Dordiameter': 0 mm
-    'ARM.40 - A': 0 mm
-    'ARM.80 - Kapplengde': 0 mm
-    'ARM.81 - Totallengde': 0 mm
-    'ARM.83 - Vekt per jern': 0 kg
-    'ARM.84 - Vekt per gruppe': 0 kg
+    'KON.03 - Akse': 'Ikke relevant'
+    'KON.30 - Plasseringsprioritet': '1 - Aldri flyttes'
+    'KON.31 - Plasseringsmerknad': 'Ikke relevant'
+    'KON.51 - Produksjonsmerknad 1': 'Ikke relevant'
+    'KON.53 - Utførelsesmerknad 1': 'Ikke relevant'
 
 rules:
   - id: tendon
-    name_pattern: '^Spenntau$'
+    name_pattern: '^Spennkabel$'
     property_sets:
       - KON_Spennarmering
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Spenntau
+        'BIM.05 - Elementnavn': Spennkabel
       KON_Felles:
-        'KON.13 - Elementnavn': Spenntau
-        'KON.40 - Materialtype': Spennstål
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Spennkabel
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Armering
         'KON.41 - Materialspesifikasjon': Y1860S7
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Injiseres med sementbasert injiseringsmasse.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
 
   - id: active-anchor
-    name_pattern: '^Aktivt_spennanker$'
+    name_pattern: '^Aktivt spennanker$'
     property_sets:
       - KON_Spennarmering
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Aktivt spennanker
+        'BIM.05 - Elementnavn': 'Aktivt spennanker'
       KON_Felles:
-        'KON.13 - Elementnavn': Aktivt spennanker
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': 'Aktivt spennanker'
+        'KON.20 - Produksjonsenhet': OB01
         'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikt stål'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Skal ikke spennes opp før kravene til betongfasthet og alder i SPA.10 er oppfylt. Endeforankringen skal beskyttes med betongpåstøp med tykkelse minst 200 mm.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
 
   - id: passive-anchor
-    name_pattern: '^Passivt_spennanker$'
+    name_pattern: '^Passivt spennanker$'
     property_sets:
       - KON_Spennarmering
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Passivt spennanker
+        'BIM.05 - Elementnavn': 'Passivt spennanker'
       KON_Felles:
-        'KON.13 - Elementnavn': Passivt spennanker
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': 'Passivt spennanker'
+        'KON.20 - Produksjonsenhet': OB01
         'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikt stål'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Endeforankringen skal beskyttes med betongpåstøp med tykkelse minst 200 mm.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
 
   - id: active-coupler
-    name_pattern: '^Aktiv_skjøtekobling$'
+    name_pattern: '^Aktiv skjøtekobling$'
     property_sets:
       - KON_Spennarmering
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Aktiv skjøtekobling
+        'BIM.05 - Elementnavn': 'Aktiv skjøtekobling'
       KON_Felles:
-        'KON.13 - Elementnavn': Aktiv skjøtekobling
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': 'Aktiv skjøtekobling'
+        'KON.20 - Produksjonsenhet': OB01
         'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikt stål'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Skal ikke spennes opp før kravene til betongfasthet og alder i SPA.10 er oppfylt.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
 
   - id: passive-coupler
-    name_pattern: '^Passivt_skjøtekobling$'
+    name_pattern: '^Passiv skjøtekobling$'
     property_sets:
       - KON_Spennarmering
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Passiv skjøtekobling
+        'BIM.05 - Elementnavn': 'Passiv skjøtekobling'
       KON_Felles:
-        'KON.13 - Elementnavn': Passiv skjøtekobling
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': 'Passiv skjøtekobling'
+        'KON.20 - Produksjonsenhet': OB02
         'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: grouting-hose
-    name_pattern: '^Injiseringsslange$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Injiseringsslange
-      KON_Felles:
-        'KON.13 - Elementnavn': Injiseringsslange
-        'KON.40 - Materialtype': Plast
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: vent-hose
-    name_pattern: '^Lufteslange$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Lufteslange
-      KON_Felles:
-        'KON.13 - Elementnavn': Lufteslange
-        'KON.40 - Materialtype': Plast
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: drain-hose
-    name_pattern: '^Drensslange$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Drensslange
-      KON_Felles:
-        'KON.13 - Elementnavn': Drensslange
-        'KON.40 - Materialtype': Plast
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikt stål'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-012
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
 
   - id: spiral-reinforcement
     name_pattern: '^Spiralarmering$'
     property_sets:
+      - KON_Spennarmering
       - KON_Armering
     values:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Spiralarmering
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Armering
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
         'KON.13 - Elementnavn': Spiralarmering
-        'KON.40 - Materialtype': Armeringsstål
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Armering
         'KON.41 - Materialspesifikasjon': B500NC
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
+      KON_Armering:
+        'ARM.01 - Armeringstekst': 'Iht. ETA'
+        'ARM.07 - Posisjonsnummer': 'Iht. ETA'
+        'ARM.08 - Stangdiameter': 0
+        'ARM.10 - Senteravstand': 0
+        'ARM.13 - Plassering': 'Iht. ETA'
+        'ARM.17 - Omfar': 0
+        'ARM.19 - Antall i gruppe': 0
+        'ARM.30 - Formkode': 'Iht. ETA'
+        'ARM.31 - BVBS': 'Iht. ETA'
+        'ARM.32 - Endekode 1': 'Iht. ETA'
+        'ARM.33 - Endetype 1': 'Iht. ETA'
+        'ARM.34 - Endekode 2': 'Iht. ETA'
+        'ARM.35 - Endetype 2': 'Iht. ETA'
+        'ARM.36 - Materialspesifikasjon (dup)': 'Iht. ETA'
+        'ARM.39 - Dordiameter': 0
+        'ARM.40 - A': 0
+        'ARM.80 - Kapplengde': 0
+        'ARM.81 - Totallengde': 0
+        'ARM.83 - Vekt per jern': 0
+        'ARM.84 - Vekt per gruppe': 0
+
+  - id: grouting-hose
+    name_pattern: '^Injiseringsslange$'
+    property_sets:
+      - KON_Spennarmering
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Injiseringsslange
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Injiseringsslange
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Plast
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk plast'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Injiseres med sementbasert injiseringsmasse.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
+
+  - id: vent-hose
+    name_pattern: '^Lufteslange$'
+    property_sets:
+      - KON_Spennarmering
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Lufteslange
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Lufteslange
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Plast
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk plast'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Brukes til utlufting av kabelkanalen ved injisering.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
+
+  - id: drain-hose
+    name_pattern: '^Drensslange$'
+    property_sets:
+      - KON_Spennarmering
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Drensslange
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Drensslange
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Plast
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk plast'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Plasseres i kabelens lavpunkt for drenering av kabelkanalen.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-011
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
+
+  - id: tendon-ob02
+    name_pattern: '^Spennkabel_OB02$'
+    property_sets:
+      - KON_Spennarmering
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Spennkabel
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Spennkabel
+        'KON.20 - Produksjonsenhet': OB02
+        'KON.40 - Materialtype': Armering
+        'KON.41 - Materialspesifikasjon': Y1860S7
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Injiseres med sementbasert injiseringsmasse.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-012
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
+
+  - id: grouting-hose-ob02
+    name_pattern: '^Injiseringsslange_OB02$'
+    property_sets:
+      - KON_Spennarmering
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Injiseringsslange
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Injiseringsslange
+        'KON.20 - Produksjonsenhet': OB02
+        'KON.40 - Materialtype': Plast
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk plast'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Injiseres med sementbasert injiseringsmasse.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-012
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'
+
+  - id: vent-hose-ob02
+    name_pattern: '^Lufteslange_OB02$'
+    property_sets:
+      - KON_Spennarmering
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Lufteslange
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Spennarmering
+        'KON.13 - Elementnavn': Lufteslange
+        'KON.20 - Produksjonsenhet': OB02
+        'KON.40 - Materialtype': Plast
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk plast'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. valgt spennsystem og leverandørens ETA.'
+        'KON.53 - Utførelsesmerknad 1': 'Brukes til utlufting av kabelkanalen ved injisering.'
+      KON_Spennarmering:
+        'SPA.01 - Spennenhet ID': SK-012
+        'SPA.02 - Kapasitet spennkabel, Fp0,1k [kN]': 6480
+        'SPA.03 - Oppspenningskraft før låsing [kN]': 5832
+        'SPA.04 - Maksimal initiell forspenningskraft i kabel etter låsing, P0 [kN]': 5508
+        'SPA.10 - Krav for oppspenning': 'Terningfasthet minst 39 MPa og tidligst 48 timer etter utstøping. Høyere krav i spennsystemets ETA gjelder foran.'
+        'SPA.11 - Oppspenningsrekkefølge': 'Iht. oppspenningsplan'
+        'SPA.20 - Areal per spenntau [mm2]': 150
+        'SPA.21 - Antall spenntau i spennkabel': 27
+        'SPA.22 - Kabelkanal, diameter': 'Indre/ytre: 120/127 mm'
+        'SPA.24 - Rettstrekk ved forankring': 1000
+        'SPA.30 - Toleranse vertikalt': '±0,03 x h, maks ±30 mm (±6 mm når h er inntil 200 mm). h = tverrsnittets høyde.'
+        'SPA.31 - Toleranse horisontalt': '±0,03 x b, maks ±30 mm (±6 mm når b er inntil 200 mm). b = tverrsnittets bredde.'

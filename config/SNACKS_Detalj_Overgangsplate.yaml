@@ -39,155 +39,41 @@ base_property_sets:
 default_values:
   BIM_Tverrfaglig:
     'BIM.04 - MMI': '350'
-    'BIM.05 - Elementnavn': Detaljelement
     'BIM.06 - Fag': KON
     'BIM.07 - Revisjon': A
-    'BIM.08 - Revisjonsdato': '2023-01-16'
-
+    'BIM.08 - Revisjonsdato': '2026-12-28'
   KON_Felles:
     'KON.01 - Konstruksjonsnummer': K100
     'KON.03 - Akse': '01'
-    'KON.10 - Konstruksjonsinndeling': Bru
-    'KON.11 - Konstruksjonsdel': Overgangsplate
-    'KON.13 - Elementnavn': Detaljelement
-    'KON.20 - Produksjonsenhet': PLD-1002
-    'KON.30 - Plasseringsprioritet': 2 - Viker for 1
-    'KON.31 - Plasseringsmerknad': Ikke angitt
-    'KON.40 - Materialtype': Uspesifisert
-    'KON.41 - Materialspesifikasjon': Uspesifisert
-    'KON.51 - Produksjonsmerknad 1': Ikke angitt
-    'KON.53 - Utførelsesmerknad 1': Ikke angitt
-
-  KON_Betong:
-    'BET.01 - Utførelsesklasse': '2'
-    'BET.02 - Nøyaktighetsklasse': B
-    'BET.04 - Materialspesifikasjon (dup)': B45 SV-Standard
-    'BET.10 - Produksjonsmetode': Plasstøpt
-    'BET.11 - Forskaling': Stående bord
-    'BET.21 - Overdekning hovedarmering': 'Alle flater: 65mm ±15mm'
-    'BET.30 - Diameter monteringsstenger': 12 mm
-    'BET.31 - Overdekning monteringsstenger': 'Alle flater: 50mm ±5mm'
-
-  KON_Armering:
-    'ARM.01 - Armeringstekst': ø12c150 rustfritt stål
-    'ARM.07 - Posisjonsnummer': Ikke angitt
-    'ARM.08 - Stangdiameter': 12 mm
-    'ARM.10 - Senteravstand': 150 mm
-    'ARM.13 - Plassering': Forankring vegg/overgangsplate gjennom krympeplast
-    'ARM.17 - Omfar': 0 mm
-    'ARM.19 - Antall i gruppe': 1
-    'ARM.30 - Formkode': Ikke angitt
-    'ARM.31 - BVBS': Ikke angitt
-    'ARM.32 - Endekode 1': Ikke angitt
-    'ARM.33 - Endetype 1': Ikke angitt
-    'ARM.34 - Endekode 2': Ikke angitt
-    'ARM.35 - Endetype 2': Ikke angitt
-    'ARM.36 - Materialspesifikasjon (dup)': B500NCR iht. NS 3576-5, rustfritt stål 1.4362 eller 1.4401 iht. NS-EN 10088
-    'ARM.39 - Dordiameter': 0 mm
-    'ARM.40 - A': 0 mm
-    'ARM.80 - Kapplengde': 0 mm
-    'ARM.81 - Totallengde': 0 mm
-    'ARM.83 - Vekt per jern': 1.2 kg
-    'ARM.84 - Vekt per gruppe': 1.2 kg
-
-  KON_Løsmasser:
-    'LSM.01 - Materialspesifikasjon (dup)': Løsmasser
-    'LSM.02 - Lagtykkelse': Ikke angitt
-    'LSM.03 - Komprimering': Ikke angitt
-    'LSM.04 - Løsmassemerknad krav': Ikke angitt
-
-  KON_Fuger:
-    'FUG.01 - Fugetype': Rissanvisende fuge
-    'FUG.02 - Bevegelseskapasitet': Ikke angitt
+    'KON.30 - Plasseringsprioritet': 'Ikke relevant'
+    'KON.31 - Plasseringsmerknad': 'Ikke relevant'
+    'KON.51 - Produksjonsmerknad 1': 'Ikke relevant'
+    'KON.53 - Utførelsesmerknad 1': 'Ikke relevant'
 
 rules:
-  - id: backfill
-    name_pattern: '^Tilbakefylling$'
+  - id: end-cross-beam
+    name_pattern: '^Endetverrbærer$'
     property_sets:
-      - KON_Løsmasser
-    exclude_property_sets:
-      - KON_Felles
+      - KON_Betong
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Tilbakefylling
-
-  - id: reinforcement
-    name_pattern: '^Armering$'
-    property_sets:
-      - KON_Armering
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Armering
+        'BIM.05 - Elementnavn': Endetverrbærer
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Armering
-        'KON.13 - Elementnavn': Armering
-        'KON.40 - Materialtype': Rustfritt stål
-        'KON.41 - Materialspesifikasjon': B500NCR
-
-  - id: binder-course
-    name_pattern: '^Bindlag$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Bindlag
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Asfaltdekke
-        'KON.13 - Elementnavn': Bindlag
-        'KON.40 - Materialtype': Asfalt
-        'KON.41 - Materialspesifikasjon': Bindlag
-
-  - id: wearing-course
-    name_pattern: '^Slitelag$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Slitelag
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Asfaltdekke
-        'KON.13 - Elementnavn': Slitelag
-        'KON.40 - Materialtype': Asfalt
-        'KON.41 - Materialspesifikasjon': Slitelag
-
-  - id: membrane
-    name_pattern: '^(Membran|Hulkil|Primer|Krympeplast)$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Fuktisolering
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Fuktisolering
-        'KON.13 - Elementnavn': Fuktisolering
-        'KON.40 - Materialtype': Fuktisolering
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: membrane-protection
-    name_pattern: '^Beskyttelseslag_for_membran$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Beskyttelseslag for membran
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Fuktisolering
-        'KON.13 - Elementnavn': Beskyttelseslag for membran
-        'KON.40 - Materialtype': Uspesifisert
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: leveling-layer
-    name_pattern: '^Avrettingslag$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Avrettingslag
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Avrettingslag
-        'KON.13 - Elementnavn': Avrettingslag
-        'KON.40 - Materialtype': Uspesifisert
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Brudekke
+        'KON.13 - Elementnavn': Endetverrbærer
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Betong
+        'KON.41 - Materialspesifikasjon': 'B45 SV-standard'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': 'B45 SV-standard'
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': Valgfri
+        'BET.21 - Overdekning hovedarmering': 'Bruende og konsoll: 75mm ±15mm, øvrige flater: 65mm ±15mm'
+        'BET.30 - Diameter monteringsstenger': '12 mm'
+        'BET.31 - Overdekning monteringsstenger': 'Bruende og konsoll: 60mm ±5mm, øvrige flater: 50mm ±5mm'
 
   - id: transition-slab
     name_pattern: '^Overgangsplate$'
@@ -197,38 +83,94 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Overgangsplate
       KON_Felles:
-        'KON.10 - Konstruksjonsinndeling': Underbygning
+        'KON.10 - Konstruksjonsinndeling': Overbygning
         'KON.11 - Konstruksjonsdel': Overgangsplate
         'KON.13 - Elementnavn': Overgangsplate
+        'KON.20 - Produksjonsenhet': OP01
         'KON.40 - Materialtype': Betong
-        'KON.41 - Materialspesifikasjon': B45 SV-Standard
+        'KON.41 - Materialspesifikasjon': 'B45 SV-standard'
+        'KON.53 - Utførelsesmerknad 1': 'Støpes på betongavretting'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': 'B45 SV-standard'
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': Valgfri
+        'BET.21 - Overdekning hovedarmering': 'Alle flater: 65mm ±15mm'
+        'BET.30 - Diameter monteringsstenger': '12 mm'
+        'BET.31 - Overdekning monteringsstenger': 'Alle flater: 50mm ±5mm'
 
-  - id: landkar
-    name_pattern: '^Landkar$'
+  - id: reinforcement
+    name_pattern: '^Armering$'
     property_sets:
-      - KON_Betong
+      - KON_Armering
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Landkar
+        'BIM.05 - Elementnavn': Armering
       KON_Felles:
-        'KON.10 - Konstruksjonsinndeling': Underbygning
-        'KON.11 - Konstruksjonsdel': Landkar
-        'KON.13 - Elementnavn': Landkar
-        'KON.40 - Materialtype': Betong
-        'KON.41 - Materialspesifikasjon': B45 SV-Standard
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Endetverrbærer
+        'KON.13 - Elementnavn': Armering
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Armering
+        'KON.41 - Materialspesifikasjon': 'B500NCR-1.4362'
+        'KON.51 - Produksjonsmerknad 1': 'Forankringsjern i rustfri armering, modellert i midlertidig form. Bøyeliste, formkode og bøyemål gjelder denne formen. Endelig posisjon er vist med eget dummy-objekt. Se brudetalj K08.8.6 a), detalj 1.'
+        'KON.53 - Utførelsesmerknad 1': 'Bøyes til endelig posisjon etter fylling og komprimering. Skal ikke bøyes i krympeplastområdet. Se brudetalj K08.8.6 a), detalj 1.'
+      KON_Armering:
+        'ARM.01 - Armeringstekst': '1ø12c150'
+        'ARM.07 - Posisjonsnummer': OB1-1002
+        'ARM.08 - Stangdiameter': 12
+        'ARM.10 - Senteravstand': 150
+        'ARM.13 - Plassering': 'Vertikal OK Lag 1'
+        'ARM.17 - Omfar': 600
+        'ARM.19 - Antall i gruppe': 1
+        'ARM.30 - Formkode': '99-207'
+        'ARM.31 - BVBS': 'BF2D@Hj@r@i@pOB1-1002@l1350@n1@e1.2@d12@gB500NCR@s60@a0@t0@Gl355@w51@l325@w-75@l705@w0@C94@'
+        'ARM.32 - Endekode 1': '0'
+        'ARM.33 - Endetype 1': Ingen
+        'ARM.34 - Endekode 2': '0'
+        'ARM.35 - Endetype 2': Ingen
+        'ARM.36 - Materialspesifikasjon (dup)': 'B500NCR-1.4362'
+        'ARM.39 - Dordiameter': 60
+        'ARM.40 - A': 355
+        'ARM.80 - Kapplengde': 1350
+        'ARM.81 - Totallengde': 1350
+        'ARM.83 - Vekt per jern': 1.2
+        'ARM.84 - Vekt per gruppe': 1.2
 
-  - id: joint
-    name_pattern: '^Fuge$'
+  - id: reinforcement-final-position
+    name_pattern: '^Armering_endelig_posisjon$'
     property_sets:
-      - KON_Fuger
+      - KON_Felles
     values:
       BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Fuge
+        'BIM.05 - Elementnavn': Armering
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Fuge
-        'KON.13 - Elementnavn': Fuge
-        'KON.40 - Materialtype': Fuge
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Overgangsplate
+        'KON.13 - Elementnavn': Armering
+        'KON.20 - Produksjonsenhet': OP01
+        'KON.40 - Materialtype': Armering
+        'KON.41 - Materialspesifikasjon': 'B500NCR-1.4362'
+        'KON.51 - Produksjonsmerknad 1': 'Bøyes etter fylling og komprimering. Skal ikke produseres eller mengdeberegnes.'
+        'KON.53 - Utførelsesmerknad 1': 'Viser endelig posisjon for forankringsjern etter bøying på plass. Bøyes etter fylling og komprimering, ikke i krympeplastområdet.'
+
+  - id: shrink-sleeve
+    name_pattern: '^Krympeplast$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Krympeplast
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Overgangsplate
+        'KON.13 - Elementnavn': Krympeplast
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': Plast
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk plast'
+        'KON.51 - Produksjonsmerknad 1': 'Krympeplast iht. produkt.'
+        'KON.53 - Utførelsesmerknad 1': 'Krympeplast 170 mm monteres på rustfritt forankringsjern ø12. Jernet skal ikke bøyes i krympeplastområdet. Se brudetalj K08.8.6 a), detalj 1.'
 
   - id: triangular-profile
     name_pattern: '^Trekantprofil$'
@@ -238,7 +180,281 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Trekantprofil
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Trekantprofil
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Overgangsplate
         'KON.13 - Elementnavn': Trekantprofil
-        'KON.40 - Materialtype': Uspesifisert
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.20 - Produksjonsenhet': OP01
+        'KON.40 - Materialtype': Annet
+        'KON.41 - Materialspesifikasjon': 'Etylen-vinyl-acetat copolymer'
+        'KON.51 - Produksjonsmerknad 1': 'Formbar oppskummet trekantprofil med tette kryssbundne celler. Servicetemperatur minimum ±50 °C og densitet > 45 kg/m³.'
+        'KON.53 - Utførelsesmerknad 1': 'Beholdes under støping av overgangsplate'
+
+  - id: membrane-a3-4
+    name_pattern: '^Membran_A3-4$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Membran
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Membran
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Topeka 4S'
+        'KON.51 - Produksjonsmerknad 1': 'Tykkelse 12 ±3 mm'
+
+  - id: membrane-a3-2
+    name_pattern: '^Membran_A3-2$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Membran
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Membran
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Membran tilsvarende A3-2'
+        'KON.51 - Produksjonsmerknad 1': 'Tykkelse minst 4,5 mm'
+
+  - id: asphalt-membrane
+    name_pattern: '^Membran_asfaltmembran$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Membran
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Overgangsplate
+        'KON.13 - Elementnavn': Membran
+        'KON.20 - Produksjonsenhet': OP01
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Asfaltmembran uten kleber'
+        'KON.53 - Utførelsesmerknad 1': '2 lag. Avsluttes 20 mm over overkant overgangsplate.'
+
+  - id: primer
+    name_pattern: '^Primer$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Primer
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Primer
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Annet
+        'KON.41 - Materialspesifikasjon': C60BP2
+
+  - id: fillet
+    name_pattern: '^Hulkil$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Hulkil
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Hulkil
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Uspesifisert bitumen'
+        'KON.51 - Produksjonsmerknad 1': 'Iht. membranleverandørens spesifikasjoner.'
+
+  - id: wearing-course
+    name_pattern: '^Slitelag$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Slitelag
+        'BIM.06 - Fag': VEG
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Belegning
+        'KON.13 - Elementnavn': Slitelag
+        'KON.20 - Produksjonsenhet': '1000'
+        'KON.40 - Materialtype': Asfalt
+        'KON.41 - Materialspesifikasjon': 'Uspesifisert asfalt'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
+
+  - id: wearing-course-road
+    name_pattern: '^Slitelag_veg$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Slitelag
+        'BIM.06 - Fag': VEG
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Belegning
+        'KON.13 - Elementnavn': Slitelag
+        'KON.20 - Produksjonsenhet': '1000'
+        'KON.40 - Materialtype': Asfalt
+        'KON.41 - Materialspesifikasjon': 'Uspesifisert asfalt'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
+
+  - id: binder-course
+    name_pattern: '^Bindlag$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Bindlag
+        'BIM.06 - Fag': VEG
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Belegning
+        'KON.13 - Elementnavn': Bindlag
+        'KON.20 - Produksjonsenhet': '1000'
+        'KON.40 - Materialtype': Asfalt
+        'KON.41 - Materialspesifikasjon': 'Uspesifisert asfalt'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
+
+  - id: joint
+    name_pattern: '^Fuge$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Fuge
+        'BIM.06 - Fag': VEG
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Belegning
+        'KON.13 - Elementnavn': Fuge
+        'KON.20 - Produksjonsenhet': '1000'
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Produktspesifikk bitumen'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
+
+  - id: leveling-layer
+    name_pattern: '^Avrettingslag$'
+    property_sets:
+      - KON_Løsmasser
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Avrettingslag
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Fylling
+        'KON.13 - Elementnavn': Avrettingslag
+        'KON.20 - Produksjonsenhet': OP01
+        'KON.40 - Materialtype': Løsmasser
+        'KON.41 - Materialspesifikasjon': 'Knust berg 0/32'
+      KON_Løsmasser:
+        'LSM.01 - Materialspesifikasjon (dup)': 'Knust berg 0/32'
+        'LSM.02 - Lagtykkelse': 'Maksimalt 200 mm'
+        'LSM.03 - Komprimering': 'Komprimeres til minimum 95 % Modifisert Proctor.'
+        'LSM.04 - Løsmassemerknad krav': 'Knust berg 0/32 skal være i henhold til vegnormal N200 Vegbygging (2024-12-20), 4.7.1.1.'
+
+  - id: backfill
+    name_pattern: '^Tilbakefylling$'
+    property_sets:
+      - KON_Løsmasser
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Tilbakefylling
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Fylling
+        'KON.13 - Elementnavn': Tilbakefylling
+        'KON.20 - Produksjonsenhet': '100'
+        'KON.40 - Materialtype': Løsmasser
+        'KON.41 - Materialspesifikasjon': 'Kult 0/125'
+        'KON.51 - Produksjonsmerknad 1': 'Gjelder nærmeste 1000 mm fra betong. Masser med øvre siktstørrelse D > 125 mm skal ligge minst 1000 mm fra betongen, horisontalt og vertikalt.'
+        'KON.53 - Utførelsesmerknad 1': 'Samfengt knust berg 0/125. Lagtykkelse inntil 300 mm. Komprimeres med vibroplate med totalvekt 500-800 kg og 4-6 overfarter. Hydraulisk vibroplate/kompaktor på gravemaskin kan benyttes i trange områder. Komprimeringskriterium skal avtales med byggherren.'
+      KON_Løsmasser:
+        'LSM.01 - Materialspesifikasjon (dup)': 'Kult 0/125'
+        'LSM.02 - Lagtykkelse': 'Lagtykkelse inntil 300 mm'
+        'LSM.03 - Komprimering': 'Komprimeres med vibroplate med totalvekt 500-800 kg og 4-6 overfarter. Hydraulisk vibroplate/kompaktor på gravemaskin kan benyttes i trange områder. Komprimeringskriterium skal avtales med byggherren.'
+        'LSM.04 - Løsmassemerknad krav': 'Det skal benyttes materialer av knust berg i henhold til vegnormal N200 Vegbygging (2024-12-20). Samfengt knust berg 0/125 skal være i henhold til 1.13.8.1 og 4.6.1. Samfengt knust berg 0/90 eller kult 22/125 kan benyttes som alternativ.'
+
+  - id: road-subbase
+    name_pattern: '^Forsterkningslag$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Forsterkningslag
+        'BIM.06 - Fag': VEG
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Fylling
+        'KON.13 - Elementnavn': Forsterkningslag
+        'KON.20 - Produksjonsenhet': '1000'
+        'KON.40 - Materialtype': Løsmasser
+        'KON.41 - Materialspesifikasjon': 'Uspesifiserte løsmasser'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
+        'KON.53 - Utførelsesmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
+
+  - id: membrane-protection
+    name_pattern: '^Beskyttelseslag_for_membran$'
+    property_sets:
+      - KON_Løsmasser
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': 'Beskyttelseslag for membran'
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Fylling
+        'KON.13 - Elementnavn': 'Beskyttelseslag for membran'
+        'KON.20 - Produksjonsenhet': '100'
+        'KON.40 - Materialtype': Løsmasser
+        'KON.41 - Materialspesifikasjon': 'Knust berg 0/32'
+        'KON.53 - Utførelsesmerknad 1': 'Fiberduk klasse 4 mot membran, overgangsplate og fyllingen over platen.'
+      KON_Løsmasser:
+        'LSM.01 - Materialspesifikasjon (dup)': 'Knust berg 0/32'
+        'LSM.02 - Lagtykkelse': 'Ikke relevant'
+        'LSM.03 - Komprimering': 'Komprimeres til minimum 95 % Modifisert Proctor.'
+        'LSM.04 - Løsmassemerknad krav': 'Knust berg 0/32 kan benyttes dersom ikke membranleverandøren har andre krav. Skal være i henhold til vegnormal N200 Vegbygging (2024-12-20), 4.7.1.1.'
+
+  - id: concrete-blinding
+    name_pattern: '^Betongavretting$'
+    property_sets:
+      - KON_Betong
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Betongavretting
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Grunnarbeider
+        'KON.11 - Konstruksjonsdel': Overgangsplate
+        'KON.13 - Elementnavn': Betongavretting
+        'KON.20 - Produksjonsenhet': OP01
+        'KON.40 - Materialtype': Betong
+        'KON.41 - Materialspesifikasjon': B30
+        'KON.51 - Produksjonsmerknad 1': 'Betongkvalitet minst B30 M60. Tykkelsen skal ingen steder være mindre enn 50 mm.'
+        'KON.53 - Utførelsesmerknad 1': 'Utføres på hele platens berøringsflate og minimum 150 mm utenfor denne.'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': B30
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': 'Ikke relevant'
+        'BET.21 - Overdekning hovedarmering': 'Ikke relevant'
+        'BET.30 - Diameter monteringsstenger': 'Ikke relevant'
+        'BET.31 - Overdekning monteringsstenger': 'Ikke relevant'
+
+  - id: geotextile
+    name_pattern: '^Fiberduk$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Fiberduk
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Fiberduk
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Geotekstiler
+        'KON.41 - Materialspesifikasjon': 'Fiberduk klasse 4'
+        'KON.53 - Utførelsesmerknad 1': 'Legges ned langs bruenden mellom membran og beskyttelseslag, ut på overgangsplaten og opp mellom beskyttelseslaget og fyllingen over platen.'

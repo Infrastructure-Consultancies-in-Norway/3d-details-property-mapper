@@ -39,62 +39,18 @@ base_property_sets:
 default_values:
   BIM_Tverrfaglig:
     'BIM.04 - MMI': '350'
-    'BIM.05 - Elementnavn': Detaljelement
     'BIM.06 - Fag': KON
     'BIM.07 - Revisjon': A
-    'BIM.08 - Revisjonsdato': '2023-01-16'
-
+    'BIM.08 - Revisjonsdato': '2026-12-28'
   KON_Felles:
     'KON.01 - Konstruksjonsnummer': K100
-    'KON.03 - Akse': '01'
-    'KON.10 - Konstruksjonsinndeling': Bru
-    'KON.11 - Konstruksjonsdel': Slukdetalj
-    'KON.13 - Elementnavn': Detaljelement
-    'KON.20 - Produksjonsenhet': PLD-1002
-    'KON.30 - Plasseringsprioritet': 2 - Viker for 1
-    'KON.31 - Plasseringsmerknad': Ikke angitt
-    'KON.40 - Materialtype': Uspesifisert
-    'KON.41 - Materialspesifikasjon': Uspesifisert
-    'KON.51 - Produksjonsmerknad 1': Ikke angitt
-    'KON.53 - Utførelsesmerknad 1': Ikke angitt
-
-  KON_Betong:
-    'BET.01 - Utførelsesklasse': '2'
-    'BET.02 - Nøyaktighetsklasse': B
-    'BET.04 - Materialspesifikasjon (dup)': B45 SV-Standard
-    'BET.10 - Produksjonsmetode': Plasstøpt
-    'BET.11 - Forskaling': Stående bord
-    'BET.21 - Overdekning hovedarmering': 'UK, NS og FS: 75mm ±15mm, OK: 65mm ±15mm'
-    'BET.30 - Diameter monteringsstenger': 12 mm
-    'BET.31 - Overdekning monteringsstenger': 'UK, NS og FS: 60mm ±5mm, OK: 50mm ±5mm'
+    'KON.03 - Akse': 'Ikke relevant'
+    'KON.30 - Plasseringsprioritet': 'Ikke relevant'
+    'KON.31 - Plasseringsmerknad': 'Ikke relevant'
+    'KON.51 - Produksjonsmerknad 1': 'Ikke relevant'
+    'KON.53 - Utførelsesmerknad 1': 'Ikke relevant'
 
 rules:
-  - id: membrane
-    name_pattern: '^Membran$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Membran
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Fuktisolering
-        'KON.13 - Elementnavn': Membran
-        'KON.40 - Materialtype': Fuktisolering
-        'KON.41 - Materialspesifikasjon': Ikke angitt
-
-  - id: primer
-    name_pattern: '^Primer$'
-    property_sets:
-      - KON_Felles
-    values:
-      BIM_Tverrfaglig:
-        'BIM.05 - Elementnavn': Primer
-      KON_Felles:
-        'KON.11 - Konstruksjonsdel': Fuktisolering
-        'KON.13 - Elementnavn': Primer
-        'KON.40 - Materialtype': Fuktisolering
-        'KON.41 - Materialspesifikasjon': Primer
-
   - id: drain
     name_pattern: '^Sluk$'
     property_sets:
@@ -103,10 +59,14 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Sluk
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Sluk
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Overvannssystem
         'KON.13 - Elementnavn': Sluk
-        'KON.40 - Materialtype': Stål
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.20 - Produksjonsenhet': '1000'
+        'KON.40 - Materialtype': Støpejern
+        'KON.41 - Materialspesifikasjon': Kulegrafittjern
+        'KON.51 - Produksjonsmerknad 1': 'Justerbart rennesteinssluk, dimensjon 150, belastningsklasse D400 iht. NS-EN 124.'
+        'KON.53 - Utførelsesmerknad 1': 'Tilpasses tykkelsen av belegningen. Ristspalter skal danne 45° med kjøreretningen. Rist med ramme monteres samtidig med slitelaget.'
 
   - id: drain-pipe
     name_pattern: '^Overvannsrør$'
@@ -116,10 +76,64 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Overvannsrør
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Overvannsrør
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Overvannssystem
         'KON.13 - Elementnavn': Overvannsrør
-        'KON.40 - Materialtype': Rør
-        'KON.41 - Materialspesifikasjon': Ikke angitt
+        'KON.20 - Produksjonsenhet': OB01
+        'KON.40 - Materialtype': 'Rustfritt stål'
+        'KON.41 - Materialspesifikasjon': '1.4404'
+        'KON.51 - Produksjonsmerknad 1': 'Sveiselarver påføres røret på innstøpt del, i samme rustfrie kvalitet som røret. De skal ikke påvirke rørets innside.'
+        'KON.53 - Utførelsesmerknad 1': 'Overkant rør skal ikke ligge høyere enn overkant fuktisolering. Fritt nedstikk under brudekket skal være minst 200 mm.'
+
+  - id: membrane
+    name_pattern: '^Membran$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Membran
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Membran
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Topeka 4S'
+        'KON.51 - Produksjonsmerknad 1': 'Tykkelse 12 ±3 mm'
+        'KON.53 - Utførelsesmerknad 1': 'Legges helt inn til rør under sluk og med overlapp.'
+
+  - id: membrane-connection
+    name_pattern: '^Membrantilslutning$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Membrantilslutning
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Membrantilslutning
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Bitumenbasert
+        'KON.41 - Materialspesifikasjon': 'Topeka 4S'
+        'KON.51 - Produksjonsmerknad 1': 'Minimum 20 mm bred. Formes med hulkil i overkant, med fall fra kantdrager mot slitelag.'
+        'KON.53 - Utførelsesmerknad 1': 'Fugen skal være ren og tørr ved oppfylling.'
+
+  - id: primer
+    name_pattern: '^Primer$'
+    property_sets:
+      - KON_Felles
+    values:
+      BIM_Tverrfaglig:
+        'BIM.05 - Elementnavn': Primer
+      KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Fuktisolering
+        'KON.13 - Elementnavn': Primer
+        'KON.20 - Produksjonsenhet': '900'
+        'KON.40 - Materialtype': Annet
+        'KON.41 - Materialspesifikasjon': C60BP2
+        'KON.53 - Utførelsesmerknad 1': 'Føres 80 mm vertikalt opp over topp slitelag. Maskeres i overkant for jevn avslutning.'
 
   - id: binder-course
     name_pattern: '^Bindlag$'
@@ -128,11 +142,15 @@ rules:
     values:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Bindlag
+        'BIM.06 - Fag': VEG
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Asfaltdekke
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Belegning
         'KON.13 - Elementnavn': Bindlag
+        'KON.20 - Produksjonsenhet': '1000'
         'KON.40 - Materialtype': Asfalt
-        'KON.41 - Materialspesifikasjon': Bindlag
+        'KON.41 - Materialspesifikasjon': 'Uspesifisert asfalt'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
 
   - id: wearing-course
     name_pattern: '^Slitelag$'
@@ -141,11 +159,15 @@ rules:
     values:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Slitelag
+        'BIM.06 - Fag': VEG
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Asfaltdekke
+        'KON.10 - Konstruksjonsinndeling': Etterarbeid
+        'KON.11 - Konstruksjonsdel': Belegning
         'KON.13 - Elementnavn': Slitelag
+        'KON.20 - Produksjonsenhet': '1000'
         'KON.40 - Materialtype': Asfalt
-        'KON.41 - Materialspesifikasjon': Slitelag
+        'KON.41 - Materialspesifikasjon': 'Uspesifisert asfalt'
+        'KON.51 - Produksjonsmerknad 1': 'Illustrasjonsobjekt, se vegmodell.'
 
   - id: bridge-deck
     name_pattern: '^Bruplate$'
@@ -155,10 +177,22 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Bruplate
       KON_Felles:
-        'KON.11 - Konstruksjonsdel': Bruplate
+        'KON.10 - Konstruksjonsinndeling': Overbygning
+        'KON.11 - Konstruksjonsdel': Brudekke
         'KON.13 - Elementnavn': Bruplate
+        'KON.20 - Produksjonsenhet': OB01
         'KON.40 - Materialtype': Betong
-        'KON.41 - Materialspesifikasjon': B45 SV-Standard
+        'KON.41 - Materialspesifikasjon': 'B45 SV-standard'
+        'KON.53 - Utførelsesmerknad 1': 'Utsparing 350x350x60 mm i overkant ved sluk. Asfalteres igjen sammen med slitelaget.'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': 'B45 SV-standard'
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': Valgfri
+        'BET.21 - Overdekning hovedarmering': 'Alle flater: 65mm ±15mm'
+        'BET.30 - Diameter monteringsstenger': '12 mm'
+        'BET.31 - Overdekning monteringsstenger': 'Alle flater: 50mm ±5mm'
 
   - id: edge-beam
     name_pattern: '^Kantdrager$'
@@ -168,7 +202,18 @@ rules:
       BIM_Tverrfaglig:
         'BIM.05 - Elementnavn': Kantdrager
       KON_Felles:
+        'KON.10 - Konstruksjonsinndeling': Overbygning
         'KON.11 - Konstruksjonsdel': Kantdrager
         'KON.13 - Elementnavn': Kantdrager
+        'KON.20 - Produksjonsenhet': KB01
         'KON.40 - Materialtype': Betong
-        'KON.41 - Materialspesifikasjon': B45 SV-Standard
+        'KON.41 - Materialspesifikasjon': 'B45 SV-standard'
+      KON_Betong:
+        'BET.01 - Utførelsesklasse': '2'
+        'BET.02 - Nøyaktighetsklasse': B
+        'BET.04 - Materialspesifikasjon (dup)': 'B45 SV-standard'
+        'BET.10 - Produksjonsmetode': Plasstøpt
+        'BET.11 - Forskaling': 'Stående bord'
+        'BET.21 - Overdekning hovedarmering': 'Alle flater: 75mm ±15mm'
+        'BET.30 - Diameter monteringsstenger': '12 mm'
+        'BET.31 - Overdekning monteringsstenger': 'Alle flater: 60mm ±5mm'

@@ -30,7 +30,9 @@ def test_every_input_element_matches_a_rule() -> None:
 def _catalog_data(config) -> list[dict[str, object]]:
     data: list[dict[str, object]] = []
     for name in config.referenced_property_sets:
-        property_names = config.default_values[name]
+        property_names = dict.fromkeys(config.default_values.get(name, {}))
+        for rule in config.rules:
+            property_names.update(dict.fromkeys(rule.values.get(name, {})))
         data.append(
             {
                 "Name": name,
@@ -69,26 +71,28 @@ def test_process_real_fixture_and_rerun_idempotently(tmp_path: Path) -> None:
         for property_set in direct_property_sets(element, set_name)
     }
 
-    assert first.selected_elements == 58
+    assert first.selected_elements == 54
     assert first.excluded_elements == 3
-    assert first.created_property_sets == 164
+    assert first.created_property_sets == 152
     assert first.assignments == {
-        "BIM_Tverrfaglig": 58,
-        "KON_Felles": 58,
-        "KON_Festemidler": 41,
+        "BIM_Tverrfaglig": 54,
+        "KON_Felles": 54,
+        "KON_Festemidler": 37,
+        "KON_Stål": 1,
+        "KON_Rekkverk": 2,
         "KON_Betong": 4,
-        "KON_Stål": 3,
     }
-    assert len(first_model.by_type("IfcElement")) == 61
+    assert len(first_model.by_type("IfcElement")) == 57
     assert first_model.by_type("IfcProject")[0].Name == "SNACKS Detalj Bolter"
     assert first_model.by_type("IfcSite")[0].Name == "SNACKS Detalj Bolter"
     assert first_model.by_type("IfcBuilding")[0].Name == "Bru"
     assert first_model.by_type("IfcBuildingStorey")[0].Name == "Bolter"
-    assert _assignment_count(first_model, "BIM_Tverrfaglig") == 58
-    assert _assignment_count(first_model, "KON_Felles") == 58
-    assert _assignment_count(first_model, "KON_Festemidler") == 41
+    assert _assignment_count(first_model, "BIM_Tverrfaglig") == 54
+    assert _assignment_count(first_model, "KON_Felles") == 54
+    assert _assignment_count(first_model, "KON_Festemidler") == 37
     assert _assignment_count(first_model, "KON_Betong") == 4
-    assert _assignment_count(first_model, "KON_Stål") == 3
+    assert _assignment_count(first_model, "KON_Stål") == 1
+    assert _assignment_count(first_model, "KON_Rekkverk") == 2
     bolt_group = next(
         element for element in first_model.by_type("IfcElement") if element.Name == "Boltegruppe"
     )
@@ -119,7 +123,7 @@ def test_process_real_fixture_and_rerun_idempotently(tmp_path: Path) -> None:
     second_model = ifcopenshell.open(second_output)
 
     assert second.created_property_sets == 0
-    assert second.updated_property_sets == 164
+    assert second.updated_property_sets == 152
     assert {
         (element.GlobalId, property_set.Name): property_set.GlobalId
         for element in second_model.by_type("IfcElement")

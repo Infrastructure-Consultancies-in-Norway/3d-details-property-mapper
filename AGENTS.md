@@ -33,7 +33,9 @@ general-purpose IFC graph transformation engine.
   type property sets as direct occurrence sets.
 - Match decoded IFC names with configured case-insensitive regular expressions.
 - Validate the complete config and SNACKS catalog before mutating a model.
-- Use only property-set names present in the pinned SNACKS catalog. Do not invent
+- Use only property-set names present in the pinned SNACKS catalog or in
+  `src/property_mapper/catalog_supplement.json`, which holds SNACKS V1.1 sets the
+  pinned release lacks. Copy supplement entries from the V1.1 workbook. Do not invent
   material-specific sets to fill catalog gaps.
 - Include black required properties and skip gray optional properties.
 - Resolve values as SampleValue, first RecommendedValues, then first

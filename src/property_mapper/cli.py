@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from .catalog import load_catalog_data, parse_catalog
+from .catalog import load_catalog_data, parse_catalog, with_supplement
 from .config import config_for_model, load_configs
 from .runner import process_file
 
@@ -36,7 +36,7 @@ def main() -> int:
     referenced_property_sets = tuple(
         dict.fromkeys(name for config in configs for name in config.referenced_property_sets)
     )
-    data = load_catalog_data(args.cache, args.catalog)
+    data = with_supplement(load_catalog_data(args.cache, args.catalog))
     catalog = parse_catalog(data, referenced_property_sets)
 
     if args.input.is_dir():

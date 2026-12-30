@@ -169,6 +169,11 @@ SHA-256-verdien:
 33f4601aa617c63323a87fc8a508328bd3fa118cb4520fa728df064cdbe8020d
 ```
 
+Sett fra SNACKS V1.1 som mangler i denne utgaven, ligger i
+`src/property_mapper/catalog_supplement.json` og leses sammen med katalogen. I dag
+gjelder det bare `KON_Rekkverk`. Når en ny låst katalog inneholder settet, fjernes det
+fra tilleggsfilen. Verktøyet stopper hvis samme sett finnes begge steder og er i bruk.
+
 En lokal, identisk katalogfil kan angis med `--catalog`. Bare svarte,
 obligatoriske egenskaper brukes. Grå, valgfrie egenskaper hoppes over. Katalogen
 brukes til navn, datatype og obligatorisk-status; faktiske IFC-verdier leses fra
